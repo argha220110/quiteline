@@ -53,7 +53,6 @@ button:disabled { cursor: not-allowed; }
 .show-secret { position: absolute; top: 50%; right: 7px; transform: translateY(-50%); border: 0; border-radius: 7px; background: transparent; padding: 7px 9px; color: #5e7867; font-size: 10px; font-weight: 650; }
 .show-secret:hover { background: var(--soft); color: var(--green-strong); }
 .text-action { justify-self: start; display: inline-flex; align-items: center; gap: 7px; border: 0; background: transparent; padding: 0; color: #4b7559; font-size: 11px; font-weight: 650; }
-.text-action::before { content: "✳"; font-size: 14px; }
 .text-action:hover { color: var(--green-strong); text-decoration: underline; text-underline-offset: 3px; }
 .form-hint { display: flex; align-items: flex-start; gap: 7px; margin-top: -6px; color: #77867c; font-size: 10px; line-height: 1.55; }
 .lock-mini { flex: 0 0 auto; color: #61836c; font-size: 14px; line-height: 1; }
