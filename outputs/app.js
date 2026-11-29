@@ -16,7 +16,12 @@
   const roomInput = $('roomInput');
   const secretInput = $('secretInput');
   const nameInput = $('nameInput');
+  const secretCounter = $('secretCounter');
   let toastTimer;
+
+  function updateSecretCounter() {
+    if (secretCounter) secretCounter.textContent = `${secretInput.value.length} / 200`;
+  }
 
   function getSessionId() {
     try {
@@ -79,6 +84,7 @@
     const phraseBytes = crypto.getRandomValues(new Uint8Array(18));
     roomInput.value = 'room-' + Array.from(roomBytes, x => x.toString(16).padStart(2, '0')).join('');
     secretInput.value = Array.from(phraseBytes, x => x.toString(16).padStart(2, '0')).join('');
+    updateSecretCounter();
     secretInput.type = 'text';
     $('toggleSecret').textContent = 'Hide';
     $('toggleSecret').setAttribute('aria-pressed', 'true');
@@ -91,6 +97,8 @@
     $('toggleSecret').textContent = show ? 'Hide' : 'Show';
     $('toggleSecret').setAttribute('aria-pressed', String(show));
   });
+  secretInput.addEventListener('input', updateSecretCounter);
+  updateSecretCounter();
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -111,6 +119,7 @@
       roomInput.value = room;
       state.key = await deriveKey(secret, room);
       secretInput.value = '';
+      updateSecretCounter();
       $('roomName').textContent = room;
       $('youName').textContent = name;
       $('youAvatar').textContent = initials(name);

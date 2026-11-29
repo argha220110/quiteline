@@ -8,15 +8,15 @@
 <body>
   <main id="entry" class="entry-shell">
     <div class="entry-card">
-      <div class="brand-mark large"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 11.5A5.5 5.5 0 0 1 12.5 6h15a5.5 5.5 0 0 1 5.5 5.5v10a5.5 5.5 0 0 1-5.5 5.5H19l-8 6v-6.2a5.5 5.5 0 0 1-4-5.3z"/><path d="m14 16 4 4 8-8" class="mark-cut"/></svg></div>
-      <p class="eyebrow">A quieter kind of connection</p><h1>Your conversations,<br><em>yours alone.</em></h1>
+      <div class="entry-brand"><span class="brand-mark large"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 11.5A5.5 5.5 0 0 1 12.5 6h15a5.5 5.5 0 0 1 5.5 5.5v10a5.5 5.5 0 0 1-5.5 5.5H19l-8 6v-6.2a5.5 5.5 0 0 1-4-5.3z"/><path d="m14 16 4 4 8-8" class="mark-cut"/></svg></span><strong>quietline</strong><span class="entry-brand-note">PRIVATE ROOMS</span></div>
+      <p class="eyebrow">A quieter kind of connection</p><h1>A calmer space<br>to <em>connect.</em></h1>
       <p class="entry-copy">Private messaging and direct video calls. Your encryption phrase stays on this device. It never goes to our relay.</p>
       <form id="joinForm" class="join-form">
         <label>Your display name<input id="nameInput" autocomplete="nickname" maxlength="32" placeholder="e.g. Alex" required></label>
         <label>Room name<input id="roomInput" autocomplete="off" minlength="2" maxlength="48" placeholder="e.g. sunday-coffee" required></label>
         <button id="generateRoom" class="text-action" type="button">✳ Generate a new room and phrase</button>
         <label>Encryption phrase<div class="secret-field"><input id="secretInput" type="password" autocomplete="new-password" minlength="10" maxlength="200" placeholder="Use the same phrase with your contact" required><button id="toggleSecret" class="show-secret" type="button" aria-pressed="false">Show</button></div></label>
-        <div class="form-hint"><span class="lock-mini">⌑</span> Use 10+ characters. Share the phrase separately from the invite link.</div>
+        <div class="form-hint"><span class="lock-mini">⌑</span><span>Use 10+ characters. Share the phrase separately from the invite link.</span><span id="secretCounter" class="secret-counter">0 / 200</span></div>
         <button class="primary full" type="submit">Open private room <span>→</span></button>
       </form>
       <div class="entry-foot"><span class="pulse"></span> No account · free hosting can take up to 50 seconds to wake · queued events clear after one hour.</div>
